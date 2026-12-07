@@ -154,7 +154,11 @@ check_installed_state() {
   if [ "${recorded_utility:-}" != "org-rule-guard" ] || [ -z "${recorded_version:-}" ]; then
     status_report "invalid provenance identity in $PROVENANCE_DST"
   fi
-  current_version=$(IFS= read -r first_line < "$HERE/VERSION" && printf '%s' "$first_line" || :)
+  current_version=$(
+    if IFS= read -r first_line < "$HERE/VERSION"; then
+      printf '%s' "$first_line"
+    fi
+  )
   if [ -n "${recorded_version:-}" ] && [ "$current_version" != "$recorded_version" ]; then
     status_report "installed utility v$recorded_version does not match this checkout's v$current_version"
   fi
@@ -171,7 +175,11 @@ check_installed_state() {
   esac
   bundle_source="$HERE/../$recorded_bundle_utility/$recorded_bundle_source"
   bundle_destination="${HOOK_DST%.py}/$recorded_bundle_destination"
-  bundle_version=$(IFS= read -r first_line < "$HERE/../$recorded_bundle_utility/VERSION" && printf '%s' "$first_line" || :)
+  bundle_version=$(
+    if IFS= read -r first_line < "$HERE/../$recorded_bundle_utility/VERSION"; then
+      printf '%s' "$first_line"
+    fi
+  )
   if [ "$bundle_version" != "$recorded_bundle_version" ]; then
     status_report "stale bundle pin: provenance records $recorded_bundle_utility v$recorded_bundle_version, source is v$bundle_version"
   fi

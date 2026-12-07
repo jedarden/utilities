@@ -161,7 +161,11 @@ check_installed_state() {
   if [ "${recorded_utility:-}" != "agent-secrets" ] || [ -z "${recorded_version:-}" ]; then
     status_report "invalid provenance identity in $PROVENANCE_DST"
   fi
-  current_version=$(IFS= read -r first_line < "$HERE/VERSION" && printf '%s' "$first_line" || :)
+  current_version=$(
+    if IFS= read -r first_line < "$HERE/VERSION"; then
+      printf '%s' "$first_line"
+    fi
+  )
   if [ -n "${recorded_version:-}" ] && [ "$current_version" != "$recorded_version" ]; then
     status_report "installed utility v$recorded_version does not match this checkout's v$current_version"
   fi
