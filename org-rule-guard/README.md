@@ -43,7 +43,7 @@ Git protections.
 
 | Rule | Slug(s) | Scope | What it stops |
 |---|---|---|---|
-| [1](hooks/org-rule-guard.py#L434) | [`github-actions-workflow`](hooks/org-rule-guard.py#L57) | any Write/Edit/MultiEdit/NotebookEdit write to `.github/workflows/*` | GitHub Actions, disabled org-wide; CI runs on Argo Workflows in `iad-ci` |
+| [1](hooks/org-rule-guard.py#L434) | [`github-actions-workflow`](hooks/org-rule-guard.py#L57) | any Write/Edit/MultiEdit/NotebookEdit write to `.github/workflows/*` | GitHub Actions, disabled org-wide; CI runs on Argo Workflows on `ardenone-cluster` (namespace `ci`) |
 | [2](hooks/org-rule-guard.py#L444) | [`k8s-job-cronjob`](hooks/org-rule-guard.py#L58) | Write/Edit/MultiEdit/NotebookEdit of `.yaml`/`.yml` only | `kind: Job` and `kind: CronJob`, which ArgoCD cannot prune |
 | [3](hooks/org-rule-guard.py#L453) | [`latest-image-tag`](hooks/org-rule-guard.py#L59) | Write/Edit/MultiEdit/NotebookEdit of `.yaml`/`.yml` only | `image: …:latest`, which breaks rollback |
 | [4](hooks/org-rule-guard.py#L325) | [`mutating-kubectl`](hooks/org-rule-guard.py#L60) | Bash | `kubectl apply/delete/patch/scale/…`; read-only verbs, `exec`, `cp`, `logs` and Argo Workflow submission stay allowed |

@@ -507,8 +507,9 @@ def check_write(path, body):
     if WORKFLOWS_PATH.search(path):
         deny(RULE_GITHUB_ACTIONS,
              "GitHub Actions are disabled org-wide and must never be re-enabled. "
-             "All CI runs on Argo Workflows in the iad-ci cluster; templates live "
-             "in declarative-config/k8s/iad-ci/argo-workflows/.",
+             "All CI runs on Argo Workflows on ardenone-cluster (namespace ci); "
+             "templates and triggers live in "
+             "declarative-config/k8s/ardenone-cluster/{ci,argo-events}/.",
              path)
     check_secrets(path, body)
     if not re.search(r"\.ya?ml$", path):
